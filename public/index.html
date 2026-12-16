@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Трекер заявок — Offline-first</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="app-header__titles">
+          <h1 class="app-title">Трекер заявок</h1>
+          <p class="app-subtitle">Offline-first: IndexedDB + очередь Outbox</p>
+        </div>
+        <div class="status-bar">
+          <span id="networkStatus" class="net-status net-status--online">Онлайн</span>
+          <span class="queue-counter">В очереди на отправку: <strong id="queueCount">0</strong></span>
+          <button id="syncBtn" class="btn btn--sync" type="button">Синхронизировать сейчас</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="card">
+          <h2 class="card__title">Новая заявка</h2>
+          <form id="taskForm" class="task-form">
+            <label class="field field--grow">
+              <span class="field__label">Название</span>
+              <input
+                id="taskTitle"
+                name="title"
+                class="input"
+                type="text"
+                placeholder="Например: проверить датчик на складе №3"
+                autocomplete="off"
+                required
+              />
+            </label>
+            <label class="field">
+              <span class="field__label">Приоритет</span>
+              <select id="taskPriority" name="priority" class="input">
+                <option value="high">Высокий</option>
+                <option value="medium" selected>Средний</option>
+                <option value="low">Низкий</option>
+              </select>
+            </label>
+            <button class="btn btn--primary" type="submit">Добавить</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title">Заявки</h2>
+          <p id="emptyState" class="empty" hidden>
+            Пока нет ни одной заявки. Создайте первую — она сохранится даже без сети.
+          </p>
+          <ul id="taskList" class="task-list"></ul>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title">Лог синхронизации</h2>
+          <ul id="syncLog" class="log"></ul>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
