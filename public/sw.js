@@ -1,4 +1,4 @@
-const CACHE_NAME = 'offline-tracker-v1';
+const CACHE_NAME = 'offline-tracker-v2';
 const APP_SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/db.js', '/sync.js'];
 
 self.addEventListener('install', (event) => {
