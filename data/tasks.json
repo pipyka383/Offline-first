@@ -1,16 +1,1 @@
-[
-  {
-    "id": "0b6f4c9e-2f1a-4d5e-9c3b-7a8d1e2f3a4b",
-    "title": "Проверить датчик на складе №3",
-    "priority": "high",
-    "done": false,
-    "updatedAt": "2026-12-15T09:30:00.000Z"
-  },
-  {
-    "id": "1c7a5d0f-3a2b-4e6f-8d4c-9b0e2f3a5c6d",
-    "title": "Сформировать отчёт по заявкам за неделю",
-    "priority": "medium",
-    "done": true,
-    "updatedAt": "2026-12-15T11:05:00.000Z"
-  }
-]
+[]
